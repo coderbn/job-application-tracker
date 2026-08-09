@@ -76,7 +76,7 @@ class AuthController extends Controller
         Session::set('user_name', $user['name']);
 
         Session::flash('success', "Welcome back, {$user['name']}!");
-        $this->redirect('/users');
+        $this->redirect('/dashboard');
     }
 
     public function logout(): void

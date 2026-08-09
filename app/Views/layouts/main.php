@@ -9,16 +9,27 @@
 <body>
 
 <header class="topbar">
-    <b>Job Application Tracker</b>
-    <nav>
+    <a class="brand" href="<?= url('/dashboard') ?>">Job Application Tracker</a>
+    <nav class="main-nav">
         <?php if (Session::has('user_id')): ?>
-            <span>Hi, <?= htmlspecialchars(Session::get('user_name')) ?></span>
+            
+            <a href="<?= url('/dashboard') ?>">Dashboard</a>
+            <a href="<?= url('/applications') ?>">Applications</a>
+            <a href="<?= url('/resumes') ?>">Resumes</a>
+
+            <span class="user-greeting">
+                Hi, <?= htmlspecialchars(Session::get('user_name')) ?>!
+            </span>
+
             <a href="<?= url('/logout') ?>">Logout</a>
+
         <?php else: ?>
+
             <a href="<?= url('/login') ?>">Login</a>
             <a href="<?= url('/register') ?>">Register</a>
+
         <?php endif; ?>
-        <button id="themeToggle" type="button">🌓</button>
+        <button id="themeToggle" type="button" aria-label="Toggle theme">🌓</button>
     </nav>
 </header>
 

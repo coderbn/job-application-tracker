@@ -4,6 +4,7 @@ use App\Core\Router;
 use App\Core\Session;
 use App\Controllers\AuthController;
 use App\Controllers\UserController;
+use App\Controllers\DashboardController;
 
 // Change this if you ever rename the folder or move the app.
 define('BASE_PATH', '/job-application-tracker');
@@ -41,6 +42,8 @@ $router->post('/login', [AuthController::class, 'login']);
 $router->get('/register', [AuthController::class, 'showRegister']);
 $router->post('/register', [AuthController::class, 'register']);
 $router->get('/logout', [AuthController::class, 'logout']);
+
+$router->get('/dashboard', [DashboardController::class, 'index']);
 
 $router->get('/users', [UserController::class, 'index']);
 $router->get('/users/create', [UserController::class, 'showCreate']);
